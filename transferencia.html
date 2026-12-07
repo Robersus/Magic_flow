@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<meta name="robots" content="noindex">
+<title>Datos de transferencia | Magic Flow</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --pink:#d83b7d;
+    --pink2:#ff6ea8;
+    --dark:#111111;
+    --gold:#d8b27a;
+    --light:#fff8fb;
+    --ok:#1f9d63;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    min-height:100vh;
+    min-height:100dvh;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(216,59,125,.35), transparent 45%),
+        radial-gradient(circle at 90% 90%, rgba(216,178,122,.25), transparent 45%),
+        var(--dark);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 18px calc(28px + env(safe-area-inset-bottom));
+}
+
+.wrap{width:100%;max-width:440px;}
+
+.brand{
+    text-align:center;
+    font-size:.75rem;
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:10px;
+}
+
+h1{
+    font-family:'Playfair Display',serif;
+    text-align:center;
+    font-size:2.1rem;
+    line-height:1.1;
+    margin-bottom:8px;
+}
+
+h1 span{color:var(--pink2);}
+
+.subtitle{
+    text-align:center;
+    font-size:.9rem;
+    color:rgba(255,255,255,.7);
+    margin-bottom:26px;
+}
+
+/* ---------- Tarjeta ---------- */
+.card{
+    background:#fff;
+    color:#222;
+    border-radius:26px;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
+}
+
+.card-top{
+    background:linear-gradient(135deg,var(--pink),var(--pink2));
+    padding:20px 22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:#fff;
+}
+
+.card-top .label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.9;}
+.card-top .bank{font-weight:700;font-size:1.05rem;margin-top:2px;}
+
+.chip{
+    width:42px;height:32px;border-radius:7px;
+    background:linear-gradient(135deg,#f3d9a8,var(--gold));
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);
+}
+
+.rows{padding:8px 14px 4px;}
+
+.row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 2px;
+    border-bottom:1px solid #f1e3ea;
+}
+
+.row:last-child{border-bottom:none;}
+
+.row .icon{font-size:1.3rem;flex-shrink:0;width:26px;text-align:center;}
+
+.row .info{flex:1;min-width:0;}
+
+.row .name{
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--pink);
+    margin-bottom:3px;
+}
+
+.row .value{
+    font-size:1rem;
+    font-weight:600;
+    color:#111;
+    word-break:break-word;
+}
+
+.clabe-box .clabe{
+    font-size:clamp(.9rem, 5vw, 1.35rem);
+    font-weight:700;
+    letter-spacing:.01em;
+    white-space:nowrap;
+    font-variant-numeric:tabular-nums;
+    text-align:center;
+    margin-top:12px;
+}
+
+.clabe-box{
+    margin:14px 0 4px;
+    padding:16px 12px;
+    border-radius:18px;
+    background:var(--light);
+    border:1.5px dashed rgba(216,59,125,.35);
+}
+
+.clabe-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.clabe-box .name{
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--pink);
+}
+
+.clabe-box .copy{background:#fff;}
+
+.copy{
+    flex-shrink:0;
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+    font-weight:600;
+    font-size:.8rem;
+    padding:10px 12px;
+    border-radius:50px;
+    background:var(--light);
+    color:var(--pink);
+    border:1.5px solid var(--pink);
+    transition:.2s;
+    min-width:78px;
+}
+
+.copy:active{transform:scale(.95);}
+
+.copy.done{background:var(--ok);border-color:var(--ok);color:#fff;}
+
+.copy-all{
+    display:block;
+    width:calc(100% - 36px);
+    margin:8px 18px 20px;
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+    font-weight:700;
+    font-size:1rem;
+    padding:16px;
+    border-radius:50px;
+    color:#fff;
+    background:linear-gradient(135deg,var(--pink),var(--pink2));
+    box-shadow:0 10px 25px rgba(216,59,125,.35);
+    transition:.2s;
+}
+
+.copy-all:active{transform:scale(.97);}
+.copy-all.done{background:var(--ok);box-shadow:none;}
+
+.note{
+    text-align:center;
+    font-size:.8rem;
+    color:rgba(255,255,255,.6);
+    margin-top:20px;
+    line-height:1.5;
+}
+
+/* ---------- Aviso ---------- */
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%,120px);
+    background:#fff;
+    color:#111;
+    font-weight:600;
+    font-size:.9rem;
+    padding:12px 22px;
+    border-radius:50px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    transition:transform .3s ease;
+    white-space:nowrap;
+}
+
+.toast.show{transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+    <p class="brand">Magic Flow</p>
+    <h1>Datos de <span>transferencia</span></h1>
+    <p class="subtitle">Toca “Copiar” y pega cada dato en tu app bancaria.</p>
+
+    <section class="card">
+        <div class="card-top">
+            <div>
+                <div class="label">Transferencia SPEI</div>
+                <div class="bank">Spin by OXXO</div>
+            </div>
+            <div class="chip" aria-hidden="true"></div>
+        </div>
+
+        <div class="rows">
+            <!-- CLABE: dato principal, se copia solo con números -->
+            <div class="clabe-box">
+                <div class="clabe-head">
+                    <div class="name"><span aria-hidden="true">💳</span> CLABE interbancaria</div>
+                    <button class="copy" data-copy="728969000187455548" data-toast="CLABE copiada ✓">Copiar</button>
+                </div>
+                <div class="value clabe">728 969 000187455548</div>
+            </div>
+
+            <div class="row">
+                <div class="icon" aria-hidden="true">👤</div>
+                <div class="info">
+                    <div class="name">Beneficiario</div>
+                    <div class="value">Roberto Antonio Villavicencio</div>
+                </div>
+                <button class="copy" data-copy="Roberto Antonio Villavicencio" data-toast="Beneficiario copiado ✓">Copiar</button>
+            </div>
+
+            <div class="row">
+                <div class="icon" aria-hidden="true">🏦</div>
+                <div class="info">
+                    <div class="name">Institución financiera</div>
+                    <div class="value">Spin by OXXO</div>
+                </div>
+                <button class="copy" data-copy="Spin by OXXO" data-toast="Institución copiada ✓">Copiar</button>
+            </div>
+        </div>
+
+        <button class="copy-all" id="copyAll">Copiar todos los datos</button>
+    </section>
+
+    <p class="note">Verifica que el nombre del beneficiario coincida antes de enviar tu transferencia.</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Copia texto al portapapeles. Usa la API moderna y, si no está disponible
+// (por ejemplo en navegadores dentro de apps), un método de respaldo.
+async function copyText(text){
+    try{
+        if(navigator.clipboard && window.isSecureContext){
+            await navigator.clipboard.writeText(text);
+            return true;
+        }
+    }catch(e){ /* sigue al respaldo */ }
+
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly','');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length); // necesario en iPhone
+    let ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(area);
+    return ok;
+}
+
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+}
+
+function markDone(btn, doneText, originalText){
+    btn.classList.add('done');
+    btn.textContent = doneText;
+    setTimeout(() => {
+        btn.classList.remove('done');
+        btn.textContent = originalText;
+    }, 1800);
+}
+
+document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const ok = await copyText(btn.dataset.copy);
+        if(ok){
+            markDone(btn, '✓ Listo', 'Copiar');
+            showToast(btn.dataset.toast);
+        }else{
+            showToast('No se pudo copiar, mantén presionado el dato');
+        }
+    });
+});
+
+document.getElementById('copyAll').addEventListener('click', async (e) => {
+    const all =
+        'CLABE: 728969000187455548\n' +
+        'Beneficiario: Roberto Antonio Villavicencio\n' +
+        'Institución financiera: Spin by OXXO';
+    const ok = await copyText(all);
+    if(ok){
+        markDone(e.currentTarget, '✓ Datos copiados', 'Copiar todos los datos');
+        showToast('Todos los datos copiados ✓');
+    }else{
+        showToast('No se pudo copiar, mantén presionado el dato');
+    }
+});
+</script>
+
+</body>
+</html>
