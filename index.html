@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#050a18">
 <meta name="robots" content="noindex">
 <title>Datos de transferencia | Magic Flow</title>
 
@@ -13,11 +13,12 @@
 
 <style>
 :root{
-    --pink:#d83b7d;
-    --pink2:#ff6ea8;
+    --blue:#1d4ed8;
+    --blue2:#3b82f6;
+    --navy:#0b1a3a;
     --dark:#111111;
     --gold:#d8b27a;
-    --light:#fff8fb;
+    --light:#f3f6fd;
     --ok:#1f9d63;
 }
 
@@ -28,8 +29,8 @@ body{
     min-height:100vh;
     min-height:100dvh;
     background:
-        radial-gradient(circle at 15% 10%, rgba(216,59,125,.35), transparent 45%),
-        radial-gradient(circle at 90% 90%, rgba(216,178,122,.25), transparent 45%),
+        radial-gradient(circle at 15% 10%, rgba(29,78,216,.40), transparent 45%),
+        radial-gradient(circle at 90% 90%, rgba(216,178,122,.18), transparent 45%),
         var(--dark);
     color:#fff;
     display:flex;
@@ -57,7 +58,7 @@ h1{
     margin-bottom:8px;
 }
 
-h1 span{color:var(--pink2);}
+h1 span{color:var(--gold);}
 
 .subtitle{
     text-align:center;
@@ -76,7 +77,8 @@ h1 span{color:var(--pink2);}
 }
 
 .card-top{
-    background:linear-gradient(135deg,var(--pink),var(--pink2));
+    background:linear-gradient(135deg,#050a18,var(--navy) 55%,var(--blue));
+    border-bottom:2px solid var(--gold);
     padding:20px 22px;
     display:flex;
     align-items:center;
@@ -84,7 +86,7 @@ h1 span{color:var(--pink2);}
     color:#fff;
 }
 
-.card-top .label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.9;}
+.card-top .label{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
 .card-top .bank{font-weight:700;font-size:1.05rem;margin-top:2px;}
 
 .chip{
@@ -100,7 +102,7 @@ h1 span{color:var(--pink2);}
     align-items:center;
     gap:10px;
     padding:16px 2px;
-    border-bottom:1px solid #f1e3ea;
+    border-bottom:1px solid #e3e8f4;
 }
 
 .row:last-child{border-bottom:none;}
@@ -114,7 +116,7 @@ h1 span{color:var(--pink2);}
     font-weight:600;
     letter-spacing:.12em;
     text-transform:uppercase;
-    color:var(--pink);
+    color:var(--blue);
     margin-bottom:3px;
 }
 
@@ -140,7 +142,7 @@ h1 span{color:var(--pink2);}
     padding:16px 12px;
     border-radius:18px;
     background:var(--light);
-    border:1.5px dashed rgba(216,59,125,.35);
+    border:1.5px dashed rgba(216,178,122,.8);
 }
 
 .clabe-head{
@@ -155,7 +157,7 @@ h1 span{color:var(--pink2);}
     font-weight:600;
     letter-spacing:.12em;
     text-transform:uppercase;
-    color:var(--pink);
+    color:var(--blue);
 }
 
 .clabe-box .copy{background:#fff;}
@@ -170,8 +172,8 @@ h1 span{color:var(--pink2);}
     padding:10px 12px;
     border-radius:50px;
     background:var(--light);
-    color:var(--pink);
-    border:1.5px solid var(--pink);
+    color:var(--blue);
+    border:1.5px solid var(--blue);
     transition:.2s;
     min-width:78px;
 }
@@ -192,8 +194,9 @@ h1 span{color:var(--pink2);}
     padding:16px;
     border-radius:50px;
     color:#fff;
-    background:linear-gradient(135deg,var(--pink),var(--pink2));
-    box-shadow:0 10px 25px rgba(216,59,125,.35);
+    background:linear-gradient(135deg,var(--navy),var(--blue));
+    box-shadow:0 10px 25px rgba(29,78,216,.35);
+    border:1.5px solid var(--gold);
     transition:.2s;
 }
 
