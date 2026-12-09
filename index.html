@@ -39,15 +39,19 @@ body{
     padding:28px 18px calc(28px + env(safe-area-inset-bottom));
 }
 
-.wrap{width:100%;max-width:440px;}
+.wrap{width:100%;max-width:440px;container-type:inline-size;}
 
 .brand{
     text-align:center;
-    font-size:.75rem;
-    letter-spacing:.35em;
+    font-size:1.7rem; /* respaldo para navegadores antiguos */
+    font-size:8.2cqw; /* ocupa ~70% del ancho de la tarjeta */
+    font-weight:600;
+    letter-spacing:.3em;
+    margin-right:-.3em; /* compensa el espacio extra de la última letra para centrar */
     text-transform:uppercase;
     color:var(--gold);
-    margin-bottom:10px;
+    line-height:1.1;
+    margin-bottom:14px;
 }
 
 h1{
